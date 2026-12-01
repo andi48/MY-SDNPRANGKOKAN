@@ -23,10 +23,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor & Add Android
+      - name: Install Capacitor & Asset Generator
         run: |
           npm install @capacitor/core@5.7.4 @capacitor/cli@5.7.4 @capacitor/android@5.7.4
+          npm install -D @capacitor/assets
           npx cap add android
+
+      - name: Generate App Icon from assets/icon.png
+        run: |
+          if [ -f "assets/icon.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#002868' --splashBackgroundColor '#002868'
+          fi
 
       - name: Add Camera Permissions
         run: |
